@@ -1,10 +1,11 @@
 name: astrbot_plugin_cctv_news
 author: kdoom
-version: "1.4.0"
-desc: 央视网节目原文选读、标题简报、历史回看与会话订阅
+version: "1.4.1"
+desc: 零 API Key、不消耗大模型额度的央视新闻插件。支持《朝闻天下》《新闻联播》《新闻30分》等七档节目原文选读、标题简报、早晚报聚合、历史日期回看与私聊/群聊定时订阅，开箱即用。
 
 display_name: 央视新闻推送
 short_desc: 朝闻天下/新闻联播等七档央视节目原文选读与订阅
+logo: https://raw.githubusercontent.com/doom1817/astrbot_plugin_cctv_news/main/logo.png
 repo: https://github.com/doom1817/astrbot_plugin_cctv_news
 category: productivity
 tags:
