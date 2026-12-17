@@ -146,6 +146,42 @@ uv run --with aiohttp python -m unittest discover -s tests -v
 
 ---
 
+## 更新与发布流程
+
+仓库地址：[github.com/doom1817/astrbot_plugin_cctv_news](https://github.com/doom1817/astrbot_plugin_cctv_news)（`metadata.yaml` 的 `repo` 已指向此处）；插件市场提交入口：[AstrBot Cloud 发布页](https://cloud.astrbot.app/publish)。
+
+此后每次发布新版本按以下步骤：
+
+1. 修改代码 / 文档，并在上方「更新日志」补充本次变更。
+2. 修改 `metadata.yaml` 的 `version`（语义化：新增功能升次版本号，修复升修订号，如 `1.4.0` → `1.4.1`）。
+3. 本地验证：
+
+```bash
+uv run --with aiohttp python -m unittest discover -s tests -v   # 39 项离线测试全过
+ruff format main.py news.py reading.py schedule.py tests/
+```
+
+4. 提交并推送：
+
+```bash
+git add -A
+git commit -m "feat: 简述本次改动"
+git push origin main
+```
+
+5. 登录 AstrBot Cloud 发布页，按页面提示更新插件信息（版本号以仓库 `metadata.yaml` 为准），等待审核。
+6. 审核通过后，已安装用户在 WebUI → 插件市场会看到新版本提示，点击更新即可；插件配置与 `data/plugin_data/astrbot_plugin_cctv_news/state.json` 数据会保留。手动部署用户拉取最新仓库或重装压缩包后重载插件即可。
+
+发布前检查清单：
+
+- [ ] 测试全部通过、代码已用 ruff 格式化
+- [ ] `metadata.yaml` 的 `version` 已递增，`repo` 指向正确
+- [ ] 未提交 `__pycache__`、`.venv` 等无关文件（`.gitignore` 已覆盖）
+- [ ] 仓库为公开（public），压缩包远小于市场 16MB 限制（当前约 100KB）
+- [ ] `logo.png` 为 1:1、256×256（可选，已提供）
+
+---
+
 ## 免责声明与许可
 
 - 新闻文字与视频版权归中央广播电视总台（央视网）所有。本插件仅抓取公开页面用于个人学习与信息获取，请勿用于商业用途或高频抓取。
