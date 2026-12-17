@@ -1,0 +1,17 @@
+name: astrbot_plugin_cctv_news
+author: kdoom
+version: "1.4.0"
+desc: 央视网节目原文选读、标题简报、历史回看与会话订阅
+
+display_name: 央视新闻推送
+short_desc: 朝闻天下/新闻联播等七档央视节目原文选读与订阅
+repo: https://github.com/doom1817/astrbot_plugin_cctv_news
+category: productivity
+tags:
+  - 新闻
+  - 央视
+  - 原文选读
+  - 定时推送
+support_platforms:
+  - qq_official
+astrbot_version: ">=4.30.4"

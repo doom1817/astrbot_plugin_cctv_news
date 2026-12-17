@@ -1,0 +1,43 @@
+{
+  "content_mode": {
+    "type": "string",
+    "description": "手动查询展示方式",
+    "default": "原文选读",
+    "options": [
+      "原文选读",
+      "标题简报"
+    ],
+    "hint": "控制 /新闻、/早报、/晚报 等手动查询的展示方式（原文选读最多回复 5 条消息）；定时推送默认发单条标题简报，避免触发 QQ 推送条数限制。"
+  },
+  "reading_count": {
+    "type": "int",
+    "description": "每次选读篇数（1～5）",
+    "default": 3,
+    "hint": "仅在「原文选读」模式下生效，推荐 2～3 篇。"
+  },
+  "show_links": {
+    "type": "bool",
+    "description": "附带央视网链接",
+    "default": true,
+    "hint": "开启后在末尾附带原文或视频链接；如果 QQ 限制发外链，关闭即可。"
+  },
+  "target": {
+    "type": "string",
+    "description": "固定推送会话（可留空）",
+    "default": "",
+    "hint": "一般不用填，直接在 QQ 里对机器人发送「/订阅 早报」更方便。如需后台固定推送，请填写完整 unified_msg_origin。"
+  },
+  "push_mode": {
+    "type": "string",
+    "description": "固定会话推送内容",
+    "default": "早晚报",
+    "options": [
+      "早晚报",
+      "仅早报",
+      "仅晚报",
+      "朝闻天下",
+      "新闻联播"
+    ],
+    "hint": "仅对上方「固定推送会话」生效，不影响聊天里的 /订阅。如需其他栏目或自定义组合，直接在 QQ 发送 /订阅。"
+  }
+}
